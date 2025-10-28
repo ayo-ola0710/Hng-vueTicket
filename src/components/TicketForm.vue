@@ -26,9 +26,15 @@
         id="description"
         rows="4"
         v-model="form.description"
-        class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2"
+        :class="[
+          'mt-1 block w-full rounded-md border shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2',
+          errors.description ? 'border-red-300' : 'border-gray-300',
+        ]"
         placeholder="Add a detailed description..."
       />
+      <p v-if="errors.description" class="mt-1 text-sm text-red-600">
+        {{ errors.description[0] }}
+      </p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -201,12 +207,6 @@ const handleSubmit = async () => {
   const validation = validateTicket(form);
   if (!validation.success) {
     errors.value = validation.error.flatten().fieldErrors;
-    return;
-  }
-
-  // Additional validation
-  if (!form.title || form.title.trim().length < 3) {
-    errors.value.title = "Title must be at least 3 characters long.";
     return;
   }
 
